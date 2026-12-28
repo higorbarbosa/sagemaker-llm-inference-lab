@@ -52,11 +52,11 @@ def status():
 def deploy(size):
     name=n+'-'+str(size)
     env=dict(HF_MODEL_ID='/opt/ml/model',OPTION_TENSOR_PARALLEL_DEGREE='1',OPTION_GPU_MEMORY_UTILIZATION='0.80',OPTION_MAX_MODEL_LEN='2048',OPTION_MAX_ROLLING_BATCH_SIZE=str(size),OPTION_ROLLING_BATCH='vllm',OPTION_DTYPE='fp16',OPTION_ENFORCE_EAGER='true')
-    image='763104351884.dkr.ecr.us-east-1.amazonaws.com/djl-inference:0.34.0-lmi16.0.0-cu128'
+    image='763104351884.dkr.ecr.us-east-1.amazonaws.com/djl-inference:0.36.0-lmi20.0.0-cu128-v1.0'
     print(image.split(':')[-1],env,flush=True)
     src=dict(S3Uri=f's3://{n}/weights/',S3DataType='S3Prefix',CompressionType='None')
     sm.create_model(ModelName=name,ExecutionRoleArn=data['role'],PrimaryContainer=dict(Image=image,Environment=env,ModelDataSource=dict(S3DataSource=src)))
-    sm.create_endpoint_config(EndpointConfigName=name,ProductionVariants=[dict(VariantName='AllTraffic',ModelName=name,InstanceType='ml.g6.xlarge',InitialInstanceCount=1,InitialVariantWeight=1,ContainerStartupHealthCheckTimeoutInSeconds=900)])
+    sm.create_endpoint_config(EndpointConfigName=name,ProductionVariants=[dict(VariantName='AllTraffic',ModelName=name,InstanceType='ml.g5.xlarge',InitialInstanceCount=1,InitialVariantWeight=1,ContainerStartupHealthCheckTimeoutInSeconds=900)])
     sm.create_endpoint(EndpointName=n,EndpointConfigName=name)
     print(n,name,'Creating')
 def remove():
@@ -75,7 +75,7 @@ if cmd=='start' and data.get('ready') and 'role' not in data:
     data['role']=role('model','sagemaker',[allow('s3:GetObject',f'arn:aws:s3:::{n}/weights/*'),allow(['s3:ListBucket','s3:GetBucketLocation'],f'arn:aws:s3:::{n}'),allow(['ecr:GetAuthorizationToken','cloudwatch:PutMetricData'],'*'),allow(['ecr:BatchGetImage','ecr:GetDownloadUrlForLayer','ecr:BatchCheckLayerAvailability'],'arn:aws:ecr:us-east-1:763104351884:repository/djl-inference'),allow(['logs:CreateLogStream','logs:PutLogEvents','logs:CreateLogGroup','logs:DescribeLogStreams'],f'arn:aws:logs:us-east-1:{acct}:log-group:{group}:*')])
     save()
     guard=role('timer','scheduler',[allow('sagemaker:DeleteEndpoint',root)])
-    data['until']=int(time.time())+4500
+    data['until']=int(time.time())+3600
     save()
     when=datetime.datetime.fromtimestamp(data['until'],datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S')
     time.sleep(16)

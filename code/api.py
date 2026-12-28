@@ -54,7 +54,7 @@ else:
         ep=status()
         assert ep['EndpointStatus']=='InService'
         size=ep['EndpointConfigName'].split('-')[-1]
-        result=dict(size=size,endpoint=n,region='us-east-1',instance='ml.g6.xlarge',scenarios=[])
+        result=dict(size=size,endpoint=n,region='us-east-1',instance='ml.g5.xlarge',scenarios=[])
         short='My replacement keyboard arrived with a broken space bar. Please arrange an exchange.'
         long=' '.join('Day %d: The team checked the tracking page. No delivery scan appeared.'%i for i in range(65))+' My replacement keyboard is still missing. Please investigate.'
         print('Warm-up',ask(short),flush=True)

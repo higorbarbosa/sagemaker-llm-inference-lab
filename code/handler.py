@@ -23,5 +23,5 @@ def handler(event,ctx):
     raw=json.load(res['Body'])
     ms=round((time.perf_counter()-start)*1000)
     if isinstance(raw,list):raw=raw[0]
-    answer=raw['generated_text'].strip()
+    answer=raw['generated_text'].split('<|im_end|>')[0].strip()
     return reply(200,summary=answer,tokens=count,output=len(tok.encode(answer).ids),model_ms=ms)
