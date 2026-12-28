@@ -12,7 +12,7 @@ We’ll keep the model and instance type fixed and change the rolling batch limi
 
 [Recorded requests](sample/16.json) · [Standalone HTML report](report.html) (download and open locally) · [Code guide](code/README.md)
 
-**Two ways to follow along.** Allow 35–60 minutes for AWS, depending on provisioning. For a free 10-minute replay, clone the repo in step 1 on your computer, run `python3 replay.py` and open `report.html`. All screenshots show the actual SupportLens report built from the recorded AWS responses. Use the tab names in the captions as you read.
+**Two ways to follow along.** Allow 35–60 minutes for AWS, depending on provisioning. For a free 10-minute replay, clone the repo in step 1 on your computer, run `python3 replay.py` and open `report.html`. Use the tab names in the captions as you read.
 
 ## Signed inference with API Gateway, Lambda and SageMaker AI
 
@@ -70,6 +70,18 @@ python3 lab.py prepare
 
 *Deployment → Amazon S3. Check all seven objects, especially model.safetensors.*
 
+When prepare finishes, note the bucket name in CloudShell. The AWS screenshots follow a fresh deployment. The dashboard retains the original benchmark, so IDs and timings will differ.
+
+![CloudShell preparation log.](images/infra-create-cloudshell.png)
+
+*CloudShell preparation log.*
+
+Open weights/ in the S3 bucket. If you see only configuration and tokenizer files, wait for model.safetensors before starting the GPU.
+
+![All seven Qwen files in S3.](images/infra-console-s3.png)
+
+*All seven Qwen files in S3.*
+
 ## 2. Start a single-GPU endpoint
 
 ```bash
@@ -79,6 +91,32 @@ python3 lab.py status
 ```
 
 The first command schedules deletion before it requests hardware. The second packages the tokenizer while the endpoint starts. Repeat only `status` until **InService**. If it says **Failed**, read the reason and check **CloudWatch → Log groups → /aws/sagemaker/Endpoints/** followed by the printed name. An empty log list early in provisioning is inconclusive.
+
+In SageMaker AI → Inference → Models, open the -1 model. Match its S3 URI to the folder you checked. The LMI image supplies the server that loads those weights.
+
+![LMI image and weight location.](images/infra-console-model.png)
+
+*LMI image and weight location.*
+
+Open the matching entry under Endpoint configurations. Check that AllTraffic specifies one ml.g5.xlarge instance. This is where the deployment selects the hardware.
+
+![Production variant and instance count.](images/infra-console-variant.png)
+
+*Production variant and instance count.*
+
+Find the name printed by status under Endpoints. Creating means SageMaker is still provisioning the environment. Keep checking status instead of running start again.
+
+![Endpoint provisioning in progress.](images/infra-console-creating.png)
+
+*Endpoint provisioning in progress.*
+
+Refresh until you see InService. The endpoint can now accept traffic. A request through the API will test the rest of the path.
+
+![Endpoint ready for traffic.](images/infra-verify-endpoint.png)
+
+*Endpoint ready for traffic.*
+
+Now compare the configuration with the deployment recorded in the dashboard.
 
 ![Deployment → LMI container. Start with one active sequence.](images/02.png)
 
@@ -102,9 +140,29 @@ We chose [LMI with vLLM](https://docs.djl.ai/master/docs/serving/serving/docs/lm
 
 ## 3. Check the request boundaries
 
+In API Gateway, open Routes → POST /summary. Look for IAM (built-in) under Authorization. Opening the URL in a browser sends an unsigned GET and will not test this route.
+
+![IAM on the POST route.](images/infra-console-route.png)
+
+*IAM on the POST route.*
+
+Compare the route with the dashboard entry.
+
 ![Deployment → Amazon API Gateway. The POST requires AWS_IAM.](images/04.png)
 
 *Deployment → Amazon API Gateway. The POST requires AWS_IAM.*
+
+In Lambda → Configuration → General configuration, check the 28-second timeout. The function can time out even when the endpoint is healthy.
+
+![Lambda memory and timeout.](images/infra-console-lambda.png)
+
+*Lambda memory and timeout.*
+
+Compare the memory allocated to the tokenizer in the dashboard with the Lambda configuration.
+
+![Deployment → AWS Lambda. The function has 1,024 MB and a 28-second timeout.](images/05.png)
+
+*Deployment → AWS Lambda. The function has 1,024 MB and a 28-second timeout.*
 
 An unsigned request stops at the gateway. To test the next boundary, use the signed client in [api.py](code/api.py).
 
@@ -113,11 +171,19 @@ python3 lab.py ask ""
 python3 lab.py ask "My replacement keyboard arrived with a broken space bar. Please arrange an exchange."
 ```
 
-![Deployment → AWS Lambda. The function has 1,024 MB and a 28-second timeout.](images/05.png)
-
-*Deployment → AWS Lambda. The function has 1,024 MB and a 28-second timeout.*
-
 Expect HTTP 400 for the empty string. For the second request, check whether the answer preserves the defect and the requested exchange. [The handler](code/handler.py) returns HTTP 413 if the formatted input plus 64 exceeds 2,048 tokens.
+
+![End-to-end request in CloudShell.](images/infra-verify-request.png)
+
+*End-to-end request in CloudShell.*
+
+In EventBridge Scheduler → Schedules, check for Enabled and compare the UTC deletion time with your test window. The schedule protects the endpoint. Run cleanup for the other resources.
+
+![Scheduled endpoint deletion.](images/infra-console-schedule.png)
+
+*Scheduled endpoint deletion.*
+
+Before starting the load test, check the remaining time in the dashboard.
 
 ![Deployment → EventBridge Scheduler. Check the UTC deadline before the next run.](images/06.png)
 
@@ -354,6 +420,12 @@ python3 lab.py clean
 ```
 
 Wait for **Endpoint absent** and the final removal message. In **SageMaker AI → Inference → Endpoints**, search for the printed name. Verify the matching endpoint configurations, models, HTTP API, function, roles, schedule, bucket and log groups are gone. CloudWatch metrics age out separately. If deletion is interrupted, retain `.session`, resolve the reported error and repeat cleanup. Never rely on closing the tab.
+
+Read both final lines in CloudShell. Endpoint absent confirms the hosted endpoint is gone. The next line reports cleanup of the supporting resources.
+
+![Cleanup confirmation in CloudShell.](images/infra-cleanup-cloudshell.png)
+
+*Cleanup confirmation in CloudShell.*
 
 ## Troubleshooting
 

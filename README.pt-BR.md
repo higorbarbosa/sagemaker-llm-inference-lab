@@ -12,7 +12,7 @@ Vamos manter o modelo e o tipo de instância e mudar o limite do lote contínuo 
 
 [Requisições gravadas](sample/16.json) · [Relatório HTML](report.html) (baixe e abra localmente) · [Guia do código](code/README.md)
 
-**Duas formas de acompanhar.** Reserve de 35 a 60 minutos na AWS, dependendo do provisionamento. Para explorar a execução gravada em dez minutos sem gastar, clone o repositório do passo 1 no computador, execute `python3 replay.py` e abra `report.html`. As capturas mostram o painel real do SupportLens com os dados coletados na AWS. Use as abas indicadas nas legendas para acompanhar.
+**Duas formas de acompanhar.** Reserve de 35 a 60 minutos na AWS, dependendo do provisionamento. Para explorar a execução gravada em dez minutos sem gastar, clone o repositório do passo 1 no computador, execute `python3 replay.py` e abra `report.html`. Use as abas indicadas nas legendas para acompanhar.
 
 ## Inferência autenticada com API Gateway, Lambda e SageMaker AI
 
@@ -70,6 +70,18 @@ O [lab.py](lab.py) transfere os arquivos de uma revisão fixa direto para o S3. 
 
 *Deployment → Amazon S3. Confira os sete objetos, principalmente model.safetensors.*
 
+Quando o prepare terminar, anote o nome do bucket no CloudShell. As telas da AWS mostram uma nova execução do lab. O painel conserva as medições originais, por isso os identificadores e tempos podem variar.
+
+![Saída do prepare no AWS CloudShell.](images/infra-create-cloudshell.png)
+
+*Saída do prepare no AWS CloudShell.*
+
+No S3, abra o bucket e entre em weights/. Procure model.safetensors. Se você encontrar só os arquivos de configuração e do tokenizador, aguarde o fim da transferência antes de iniciar a GPU.
+
+![Os sete arquivos do Qwen no S3.](images/infra-console-s3.png)
+
+*Os sete arquivos do Qwen no S3.*
+
 ## 2. Inicie o endpoint com uma GPU
 
 ```bash
@@ -79,6 +91,32 @@ python3 lab.py status
 ```
 
 O primeiro comando agenda a exclusão antes de pedir a GPU. O segundo empacota o tokenizer enquanto o endpoint inicia. Repita apenas `status` até aparecer **InService**. Se aparecer **Failed**, leia o motivo e consulte **CloudWatch → Log groups → /aws/sagemaker/Endpoints/** seguido do nome exibido. A ausência de logs no início ainda não indica falha.
+
+Em SageMaker AI → Inference → Models, abra o modelo com sufixo -1. Compare o S3 URI com a pasta que acabou de conferir. A imagem LMI fornece o servidor que vai carregar esses pesos.
+
+![Contêiner LMI e origem dos pesos.](images/infra-console-model.png)
+
+*Contêiner LMI e origem dos pesos.*
+
+Em Endpoint configurations, abra a configuração com o mesmo sufixo. Na linha AllTraffic, confira se há uma única instância ml.g5.xlarge. É aqui que você escolhe o hardware da inferência.
+
+![Variante de produção e quantidade de instâncias.](images/infra-console-variant.png)
+
+*Variante de produção e quantidade de instâncias.*
+
+Em Endpoints, procure o nome exibido pelo comando status. Enquanto aparecer Creating, o SageMaker ainda está preparando o ambiente. Repetir start agora pode atrapalhar a implantação.
+
+![Provisionamento em andamento.](images/infra-console-creating.png)
+
+*Provisionamento em andamento.*
+
+Atualize a página até ver InService. Esse estado confirma que o endpoint está pronto para receber tráfego. Ainda precisamos testar o caminho completo pela API.
+
+![Endpoint pronto para receber chamadas.](images/infra-verify-endpoint.png)
+
+*Endpoint pronto para receber chamadas.*
+
+Agora compare a configuração com o registro da implantação no painel.
 
 ![Deployment → LMI container. Comece com uma sequência ativa.](images/02.png)
 
@@ -102,9 +140,29 @@ Escolhemos o [LMI com vLLM](https://docs.djl.ai/master/docs/serving/serving/docs
 
 ## 3. Confira os limites da requisição
 
+No API Gateway, abra a API do lab e acesse Routes → POST /summary. Confira se Authorization mostra IAM (built-in). Abrir a URL no navegador envia um GET sem assinatura e não testa essa rota.
+
+![Autorização da rota POST.](images/infra-console-route.png)
+
+*Autorização da rota POST.*
+
+Veja como a rota aparece no painel.
+
 ![Deployment → Amazon API Gateway. O POST exige AWS_IAM.](images/04.png)
 
 *Deployment → Amazon API Gateway. O POST exige AWS_IAM.*
+
+Na função Lambda, abra Configuration → General configuration. Compare o timeout de 28 segundos com o tempo de resposta do modelo. A função pode encerrar a espera mesmo com o endpoint saudável.
+
+![Limites de memória e tempo da função.](images/infra-console-lambda.png)
+
+*Limites de memória e tempo da função.*
+
+No painel, compare a memória reservada para o tokenizador com a configuração da Lambda.
+
+![Deployment → AWS Lambda. A função tem 1.024 MB e timeout de 28 segundos.](images/05.png)
+
+*Deployment → AWS Lambda. A função tem 1.024 MB e timeout de 28 segundos.*
 
 Uma chamada sem assinatura para no gateway. Para testar a próxima camada, use o cliente assinado em [api.py](code/api.py).
 
@@ -113,11 +171,19 @@ python3 lab.py ask ""
 python3 lab.py ask "My replacement keyboard arrived with a broken space bar. Please arrange an exchange."
 ```
 
-![Deployment → AWS Lambda. A função tem 1.024 MB e timeout de 28 segundos.](images/05.png)
-
-*Deployment → AWS Lambda. A função tem 1.024 MB e timeout de 28 segundos.*
-
 Espere HTTP 400 para o texto vazio. Na segunda chamada, confira se o resumo preserva o defeito e o pedido de troca. [A função](code/handler.py) devolve HTTP 413 se a entrada formatada mais 64 ultrapassar 2.048 tokens.
+
+![Teste de ponta a ponta pelo CloudShell.](images/infra-verify-request.png)
+
+*Teste de ponta a ponta pelo CloudShell.*
+
+Em EventBridge Scheduler → Schedules, procure o nome do lab e confira se o agendamento está Enabled. Compare o horário em UTC com o tempo que falta para os testes. A proteção cobre o endpoint. A limpeza final continua necessária.
+
+![Exclusão agendada do endpoint.](images/infra-console-schedule.png)
+
+*Exclusão agendada do endpoint.*
+
+Antes de iniciar a carga, confira quanto tempo ainda resta no painel.
 
 ![Deployment → EventBridge Scheduler. Confira o horário em UTC antes da próxima rodada.](images/06.png)
 
@@ -354,6 +420,12 @@ python3 lab.py clean
 ```
 
 Aguarde **Endpoint absent** e a mensagem final de remoção. Em **SageMaker AI → Inference → Endpoints**, procure pelo nome exibido. Confira a remoção das configurações, modelos, HTTP API, função, funções IAM, agendamento, bucket e grupos de logs. As métricas do CloudWatch expiram separadamente. Se houver interrupção, preserve `.session`, corrija o erro indicado e repita a limpeza. Fechar a aba não exclui recursos.
+
+Confira as duas mensagens finais no CloudShell. Endpoint absent confirma a remoção da instância hospedada. A mensagem seguinte registra o fim da limpeza dos recursos auxiliares.
+
+![Fim da limpeza no CloudShell.](images/infra-cleanup-cloudshell.png)
+
+*Fim da limpeza no CloudShell.*
 
 ## Solução de problemas
 
