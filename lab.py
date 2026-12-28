@@ -72,6 +72,7 @@ def remove():
         time.sleep(10)
     sys.exit('Check endpoint in console and repeat clean')
 if cmd=='start' and data.get('ready') and 'role' not in data:
+    logs.create_log_group(logGroupName=group)
     data['role']=role('model','sagemaker',[allow('s3:GetObject',f'arn:aws:s3:::{n}/weights/*'),allow(['s3:ListBucket','s3:GetBucketLocation'],f'arn:aws:s3:::{n}'),allow(['ecr:GetAuthorizationToken','cloudwatch:PutMetricData'],'*'),allow(['ecr:BatchGetImage','ecr:GetDownloadUrlForLayer','ecr:BatchCheckLayerAvailability'],'arn:aws:ecr:us-east-1:763104351884:repository/djl-inference'),allow(['logs:CreateLogStream','logs:PutLogEvents','logs:CreateLogGroup','logs:DescribeLogStreams'],f'arn:aws:logs:us-east-1:{acct}:log-group:{group}:*')])
     save()
     guard=role('timer','scheduler',[allow('sagemaker:DeleteEndpoint',root)])

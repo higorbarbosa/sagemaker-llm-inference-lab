@@ -1,0 +1,485 @@
+{
+  "size": "16",
+  "endpoint": "supportlens-9f8c7e0590",
+  "region": "us-east-1",
+  "instance": "ml.g5.xlarge",
+  "scenarios": [
+    {
+      "name": "Baseline",
+      "clients": 1,
+      "start": 1798489879,
+      "seconds": 3.341,
+      "ok": 10,
+      "mean": 334,
+      "p95": 346,
+      "tps": 44.89,
+      "rows": [
+        {
+          "status": 200,
+          "summary": "Customer reports a broken space bar on their replacement keyboard, requesting an exchange.",
+          "tokens": 45,
+          "output": 15,
+          "model_ms": 278,
+          "ms": 346
+        },
+        {
+          "status": 200,
+          "summary": "Customer reports a broken space bar on their replacement keyboard, requesting an exchange.",
+          "tokens": 45,
+          "output": 15,
+          "model_ms": 273,
+          "ms": 331
+        },
+        {
+          "status": 200,
+          "summary": "Customer reports a broken space bar on their replacement keyboard, requesting an exchange.",
+          "tokens": 45,
+          "output": 15,
+          "model_ms": 270,
+          "ms": 325
+        },
+        {
+          "status": 200,
+          "summary": "Customer reports a broken space bar on their replacement keyboard, requesting an exchange.",
+          "tokens": 45,
+          "output": 15,
+          "model_ms": 274,
+          "ms": 333
+        },
+        {
+          "status": 200,
+          "summary": "Customer reports a broken space bar on their replacement keyboard, requesting an exchange.",
+          "tokens": 45,
+          "output": 15,
+          "model_ms": 276,
+          "ms": 337
+        },
+        {
+          "status": 200,
+          "summary": "Customer reports a broken space bar on their replacement keyboard, requesting an exchange.",
+          "tokens": 45,
+          "output": 15,
+          "model_ms": 277,
+          "ms": 340
+        },
+        {
+          "status": 200,
+          "summary": "Customer reports a broken space bar on their replacement keyboard, requesting an exchange.",
+          "tokens": 45,
+          "output": 15,
+          "model_ms": 269,
+          "ms": 341
+        },
+        {
+          "status": 200,
+          "summary": "Customer reports a broken space bar on their replacement keyboard, requesting an exchange.",
+          "tokens": 45,
+          "output": 15,
+          "model_ms": 278,
+          "ms": 333
+        },
+        {
+          "status": 200,
+          "summary": "Customer reports a broken space bar on their replacement keyboard, requesting an exchange.",
+          "tokens": 45,
+          "output": 15,
+          "model_ms": 269,
+          "ms": 331
+        },
+        {
+          "status": 200,
+          "summary": "Customer reports a broken space bar on their replacement keyboard, requesting an exchange.",
+          "tokens": 45,
+          "output": 15,
+          "model_ms": 280,
+          "ms": 321
+        }
+      ]
+    },
+    {
+      "name": "Concurrent",
+      "clients": 5,
+      "start": 1798489883,
+      "seconds": 1.551,
+      "ok": 10,
+      "mean": 686,
+      "p95": 1548,
+      "tps": 96.74,
+      "rows": [
+        {
+          "status": 200,
+          "summary": "Customer reports a broken space bar on their replacement keyboard, requesting an exchange.",
+          "tokens": 45,
+          "output": 15,
+          "model_ms": 822,
+          "ms": 883
+        },
+        {
+          "status": 200,
+          "summary": "Customer reports a broken space bar on their replacement keyboard, requesting an exchange.",
+          "tokens": 45,
+          "output": 15,
+          "model_ms": 802,
+          "ms": 863
+        },
+        {
+          "status": 200,
+          "summary": "Customer reports a broken space bar on their replacement keyboard, requesting an exchange.",
+          "tokens": 45,
+          "output": 15,
+          "model_ms": 735,
+          "ms": 792
+        },
+        {
+          "status": 200,
+          "summary": "Customer reports a broken space bar on their replacement keyboard, requesting an exchange.",
+          "tokens": 45,
+          "output": 15,
+          "model_ms": 367,
+          "ms": 1548
+        },
+        {
+          "status": 200,
+          "summary": "Customer reports a broken space bar on their replacement keyboard, requesting an exchange.",
+          "tokens": 45,
+          "output": 15,
+          "model_ms": 820,
+          "ms": 879
+        },
+        {
+          "status": 200,
+          "summary": "Customer reports a broken space bar on their replacement keyboard, requesting an exchange.",
+          "tokens": 45,
+          "output": 15,
+          "model_ms": 326,
+          "ms": 356
+        },
+        {
+          "status": 200,
+          "summary": "Customer reports a broken space bar on their replacement keyboard, requesting an exchange.",
+          "tokens": 45,
+          "output": 15,
+          "model_ms": 330,
+          "ms": 387
+        },
+        {
+          "status": 200,
+          "summary": "Customer reports a broken space bar on their replacement keyboard, requesting an exchange.",
+          "tokens": 45,
+          "output": 15,
+          "model_ms": 332,
+          "ms": 388
+        },
+        {
+          "status": 200,
+          "summary": "Customer reports a broken space bar on their replacement keyboard, requesting an exchange.",
+          "tokens": 45,
+          "output": 15,
+          "model_ms": 324,
+          "ms": 385
+        },
+        {
+          "status": 200,
+          "summary": "Customer reports a broken space bar on their replacement keyboard, requesting an exchange.",
+          "tokens": 45,
+          "output": 15,
+          "model_ms": 323,
+          "ms": 384
+        }
+      ]
+    },
+    {
+      "name": "Burst",
+      "clients": 10,
+      "start": 1798489884,
+      "seconds": 1.668,
+      "ok": 10,
+      "mean": 927,
+      "p95": 1663,
+      "tps": 89.91,
+      "rows": [
+        {
+          "status": 200,
+          "summary": "Customer reports a broken space bar on their replacement keyboard, requesting an exchange.",
+          "tokens": 45,
+          "output": 15,
+          "model_ms": 360,
+          "ms": 1653
+        },
+        {
+          "status": 200,
+          "summary": "Customer reports a broken space bar on their replacement keyboard, requesting an exchange.",
+          "tokens": 45,
+          "output": 15,
+          "model_ms": 322,
+          "ms": 381
+        },
+        {
+          "status": 200,
+          "summary": "Customer reports a broken space bar on their replacement keyboard, requesting an exchange.",
+          "tokens": 45,
+          "output": 15,
+          "model_ms": 323,
+          "ms": 380
+        },
+        {
+          "status": 200,
+          "summary": "Customer reports a broken space bar on their replacement keyboard, requesting an exchange.",
+          "tokens": 45,
+          "output": 15,
+          "model_ms": 322,
+          "ms": 379
+        },
+        {
+          "status": 200,
+          "summary": "Customer reports a broken space bar on their replacement keyboard, requesting an exchange.",
+          "tokens": 45,
+          "output": 15,
+          "model_ms": 294,
+          "ms": 328
+        },
+        {
+          "status": 200,
+          "summary": "Customer reports a broken space bar on their replacement keyboard, requesting an exchange.",
+          "tokens": 45,
+          "output": 15,
+          "model_ms": 350,
+          "ms": 1663
+        },
+        {
+          "status": 200,
+          "summary": "Customer reports a broken space bar on their replacement keyboard, requesting an exchange.",
+          "tokens": 45,
+          "output": 15,
+          "model_ms": 334,
+          "ms": 1321
+        },
+        {
+          "status": 200,
+          "summary": "Customer reports a broken space bar on their replacement keyboard, requesting an exchange.",
+          "tokens": 45,
+          "output": 15,
+          "model_ms": 383,
+          "ms": 1376
+        },
+        {
+          "status": 200,
+          "summary": "Customer reports a broken space bar on their replacement keyboard, requesting an exchange.",
+          "tokens": 45,
+          "output": 15,
+          "model_ms": 351,
+          "ms": 1420
+        },
+        {
+          "status": 200,
+          "summary": "Customer reports a broken space bar on their replacement keyboard, requesting an exchange.",
+          "tokens": 45,
+          "output": 15,
+          "model_ms": 338,
+          "ms": 371
+        }
+      ]
+    },
+    {
+      "name": "Long",
+      "clients": 1,
+      "start": 1798489886,
+      "seconds": 7.341,
+      "ok": 10,
+      "mean": 734,
+      "p95": 789,
+      "tps": 55.85,
+      "rows": [
+        {
+          "status": 200,
+          "summary": "The customer's replacement keyboard is still missing, and the team has checked the tracking page multiple times without finding any delivery scan. The next action is to investigate further to determine the cause of the missing keyboard.",
+          "tokens": 1135,
+          "output": 41,
+          "model_ms": 725,
+          "ms": 789
+        },
+        {
+          "status": 200,
+          "summary": "The customer's replacement keyboard is still missing, and the team has checked the tracking page multiple times without finding any delivery scan. The next action is to investigate further to determine the cause of the missing keyboard.",
+          "tokens": 1135,
+          "output": 41,
+          "model_ms": 668,
+          "ms": 733
+        },
+        {
+          "status": 200,
+          "summary": "The customer's replacement keyboard is still missing, and the team has checked the tracking page multiple times without finding any delivery scan. The next action is to investigate further to determine the cause of the missing keyboard.",
+          "tokens": 1135,
+          "output": 41,
+          "model_ms": 666,
+          "ms": 728
+        },
+        {
+          "status": 200,
+          "summary": "The customer's replacement keyboard is still missing, and the team has checked the tracking page multiple times without finding any delivery scan. The next action is to investigate further to determine the cause of the missing keyboard.",
+          "tokens": 1135,
+          "output": 41,
+          "model_ms": 662,
+          "ms": 721
+        },
+        {
+          "status": 200,
+          "summary": "The customer's replacement keyboard is still missing, and the team has checked the tracking page multiple times without finding any delivery scan. The next action is to investigate further to determine the cause of the missing keyboard.",
+          "tokens": 1135,
+          "output": 41,
+          "model_ms": 661,
+          "ms": 721
+        },
+        {
+          "status": 200,
+          "summary": "The customer's replacement keyboard is still missing, and the team has checked the tracking page multiple times without finding any delivery scan. The next action is to investigate further to determine the cause of the missing keyboard.",
+          "tokens": 1135,
+          "output": 41,
+          "model_ms": 671,
+          "ms": 727
+        },
+        {
+          "status": 200,
+          "summary": "The customer's replacement keyboard is still missing, and the team has checked the tracking page multiple times without finding any delivery scan. The next action is to investigate further to determine the cause of the missing keyboard.",
+          "tokens": 1135,
+          "output": 41,
+          "model_ms": 659,
+          "ms": 714
+        },
+        {
+          "status": 200,
+          "summary": "The customer's replacement keyboard is still missing, and the team has checked the tracking page multiple times without finding any delivery scan. The next action is to investigate further to determine the cause of the missing keyboard.",
+          "tokens": 1135,
+          "output": 41,
+          "model_ms": 686,
+          "ms": 746
+        },
+        {
+          "status": 200,
+          "summary": "The customer's replacement keyboard is still missing, and the team has checked the tracking page multiple times without finding any delivery scan. The next action is to investigate further to determine the cause of the missing keyboard.",
+          "tokens": 1135,
+          "output": 41,
+          "model_ms": 664,
+          "ms": 727
+        },
+        {
+          "status": 200,
+          "summary": "The customer's replacement keyboard is still missing, and the team has checked the tracking page multiple times without finding any delivery scan. The next action is to investigate further to determine the cause of the missing keyboard.",
+          "tokens": 1135,
+          "output": 41,
+          "model_ms": 673,
+          "ms": 733
+        }
+      ]
+    },
+    {
+      "name": "Mixed",
+      "clients": 10,
+      "start": 1798489893,
+      "seconds": 0.864,
+      "ok": 10,
+      "mean": 671,
+      "p95": 861,
+      "tps": 323.93,
+      "rows": [
+        {
+          "status": 200,
+          "summary": "Customer reports a broken space bar on their replacement keyboard, requesting an exchange.",
+          "tokens": 45,
+          "output": 15,
+          "model_ms": 369,
+          "ms": 433
+        },
+        {
+          "status": 200,
+          "summary": "The customer's replacement keyboard is still missing, and the team has checked the tracking page multiple times without finding any delivery scan. The next action is to investigate further to determine the cause of the missing keyboard.",
+          "tokens": 1135,
+          "output": 41,
+          "model_ms": 795,
+          "ms": 861
+        },
+        {
+          "status": 200,
+          "summary": "Customer reports a broken space bar on their replacement keyboard, requesting an exchange.",
+          "tokens": 45,
+          "output": 15,
+          "model_ms": 793,
+          "ms": 861
+        },
+        {
+          "status": 200,
+          "summary": "The customer's replacement keyboard is still missing, and the team has checked the tracking page multiple times without finding any delivery scan. The next action is to investigate further to determine the cause of the missing keyboard.",
+          "tokens": 1135,
+          "output": 41,
+          "model_ms": 791,
+          "ms": 860
+        },
+        {
+          "status": 200,
+          "summary": "Customer reports a broken space bar on their replacement keyboard, requesting an exchange.",
+          "tokens": 45,
+          "output": 15,
+          "model_ms": 338,
+          "ms": 379
+        },
+        {
+          "status": 200,
+          "summary": "The customer's replacement keyboard is still missing, and the team has checked the tracking page multiple times without finding any delivery scan. The next action is to investigate further to determine the cause of the missing keyboard.",
+          "tokens": 1135,
+          "output": 41,
+          "model_ms": 772,
+          "ms": 819
+        },
+        {
+          "status": 200,
+          "summary": "Customer reports a broken space bar on their replacement keyboard, requesting an exchange.",
+          "tokens": 45,
+          "output": 15,
+          "model_ms": 352,
+          "ms": 389
+        },
+        {
+          "status": 200,
+          "summary": "The customer's replacement keyboard is still missing, and the team has checked the tracking page multiple times without finding any delivery scan. The next action is to investigate further to determine the cause of the missing keyboard.",
+          "tokens": 1135,
+          "output": 41,
+          "model_ms": 788,
+          "ms": 849
+        },
+        {
+          "status": 200,
+          "summary": "Customer reports a broken space bar on their replacement keyboard, requesting an exchange.",
+          "tokens": 45,
+          "output": 15,
+          "model_ms": 358,
+          "ms": 416
+        },
+        {
+          "status": 200,
+          "summary": "The customer's replacement keyboard is still missing, and the team has checked the tracking page multiple times without finding any delivery scan. The next action is to investigate further to determine the cause of the missing keyboard.",
+          "tokens": 1135,
+          "output": 41,
+          "model_ms": 787,
+          "ms": 841
+        }
+      ]
+    },
+    {
+      "name": "Oversized",
+      "clients": 1,
+      "start": 1798489894,
+      "seconds": 0.064,
+      "ok": 0,
+      "mean": null,
+      "p95": null,
+      "tps": 0.0,
+      "rows": [
+        {
+          "status": 413,
+          "detail": "{\"error\": \"context limit\", \"tokens\": 3343}",
+          "ms": 63
+        }
+      ]
+    }
+  ]
+}

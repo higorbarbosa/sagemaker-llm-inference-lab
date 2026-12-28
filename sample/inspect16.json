@@ -1,0 +1,49 @@
+{
+  "Amazon S3": {
+    "weights/config.json": "660 B",
+    "weights/generation_config.json": "242 B",
+    "weights/merges.txt": "1671839 B",
+    "weights/model.safetensors": "3087467144 B",
+    "weights/tokenizer.json": "7031645 B",
+    "weights/tokenizer_config.json": "7305 B",
+    "weights/vocab.json": "2776833 B"
+  },
+  "Amazon SageMaker AI": {
+    "EndpointName": "supportlens-9f8c7e0590",
+    "EndpointStatus": "InService",
+    "EndpointConfigName": "supportlens-9f8c7e0590-16",
+    "CreationTime": "2026-12-28 20:22:17.726000+00:00",
+    "LastModifiedTime": "2026-12-28 20:31:00.234000+00:00",
+    "InstanceType": "ml.g5.xlarge",
+    "InitialInstanceCount": "1",
+    "ContainerStartupHealthCheckTimeoutInSeconds": "900"
+  },
+  "LMI container": {
+    "Image": "djl-inference:0.36.0-lmi20.0.0-cu128-v1.0",
+    "HF_MODEL_ID": "/opt/ml/model",
+    "OPTION_DTYPE": "fp16",
+    "OPTION_ENFORCE_EAGER": "true",
+    "OPTION_GPU_MEMORY_UTILIZATION": "0.80",
+    "OPTION_MAX_MODEL_LEN": "2048",
+    "OPTION_MAX_ROLLING_BATCH_SIZE": "16",
+    "OPTION_ROLLING_BATCH": "vllm",
+    "OPTION_TENSOR_PARALLEL_DEGREE": "1"
+  },
+  "Amazon API Gateway": {
+    "RouteKey": "POST /summary",
+    "AuthorizationType": "AWS_IAM"
+  },
+  "AWS Lambda": {
+    "FunctionName": "supportlens-9f8c7e0590",
+    "Runtime": "python3.12",
+    "MemorySize": "1024",
+    "Timeout": "28",
+    "State": "Active",
+    "Handler": "handler.handler"
+  },
+  "EventBridge Scheduler": {
+    "State": "ENABLED",
+    "ScheduleExpression": "at(2026-12-28T21:11:21)",
+    "ActionAfterCompletion": "DELETE"
+  }
+}

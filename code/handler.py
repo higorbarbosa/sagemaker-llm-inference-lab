@@ -18,7 +18,7 @@ def handler(event,ctx):
     count=len(tok.encode(prompt).ids)
     if count+64>2048:return reply(413,error='context limit',tokens=count)
     start=time.perf_counter()
-    payload=dict(inputs=prompt,parameters=dict(max_new_tokens=64,do_sample=False,return_full_text=False))
+    payload=dict(inputs=prompt,parameters=dict(max_new_tokens=64,do_sample=False))
     res=rt.invoke_endpoint(EndpointName=os.environ['ENDPOINT'],ContentType='application/json',Accept='application/json',Body=json.dumps(payload))
     raw=json.load(res['Body'])
     ms=round((time.perf_counter()-start)*1000)
