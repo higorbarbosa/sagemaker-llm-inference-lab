@@ -4,7 +4,7 @@ from http.server import HTTPServer,BaseHTTPRequestHandler
 P=pathlib.Path
 live='--live' in sys.argv
 prefix='run-' if P('run-1.json').exists() else 'sample/'
-payload=[json.loads(P(prefix+k+'.json').read_text()) for k in ['1','16','metrics']]
+payload=[json.loads(P(prefix+k+'.json').read_text()) for k in ['1','16','metrics','inspect1','inspect16']]
 def build(active):
     return P('viewer.html').read_text().replace('/*DATA*/',json.dumps(payload).replace('<','\\u003c')).replace('/*LIVE*/',str(active).lower())
 P('report.html').write_text(build(False))
