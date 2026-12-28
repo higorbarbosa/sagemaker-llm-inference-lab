@@ -5,7 +5,13 @@ rt=boto3.client('sagemaker-runtime')
 def handler(event,ctx):
     def reply(status,**obj):
         return dict(statusCode=status,body=json.dumps(obj),headers={'Content-Type':'application/json'})
-    text=json.loads(event['body']).get('ticket','').strip()
+    try:
+        payload=json.loads(event.get('body') or '{}')
+    except (ValueError,TypeError):
+        return reply(400,error='invalid JSON')
+    if not isinstance(payload,dict) or not isinstance(payload.get('ticket'),str):
+        return reply(400,error='ticket must be a string')
+    text=payload['ticket'].strip()
     if not text:return reply(400,error='empty ticket')
     prompt=('<|im_start|>system\nSummarize the customer issue and next action in one sentence. Never invent facts.<|im_end|>\n'
             '<|im_start|>user\n'+text+'<|im_end|>\n<|im_start|>assistant\n')

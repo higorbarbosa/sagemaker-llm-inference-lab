@@ -61,6 +61,11 @@ def deploy(size):
     print(n,name,'Creating')
 def remove():
     ep=status()
+    if ep and ep['EndpointStatus']=='Creating':
+        print('Waiting for SageMaker to allow deletion. Keep this terminal open.',flush=True)
+        while ep.get('EndpointStatus')=='Creating':
+            time.sleep(20)
+            ep=status()
     if ep and ep['EndpointStatus']!='Deleting':sm.delete_endpoint(EndpointName=n)
     for _ in range(100):
         if not status():return
@@ -72,7 +77,7 @@ if cmd=='start' and data.get('ready') and 'role' not in data:
     guard=role('timer','scheduler',[allow('sagemaker:DeleteEndpoint',root)])
     data['until']=int(time.time())+4500
     save()
-    when=datetime.datetime.utcfromtimestamp(data['until']).strftime('%Y-%m-%dT%H:%M:%S')
+    when=datetime.datetime.fromtimestamp(data['until'],datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S')
     time.sleep(16)
     sch.create_schedule(Name=n,ScheduleExpression=f'at({when})',FlexibleTimeWindow={'Mode':'OFF'},ActionAfterCompletion='DELETE',Target=dict(Arn='arn:aws:scheduler:::aws-sdk:sagemaker:deleteEndpoint',RoleArn=guard,Input=json.dumps({'EndpointName':n}),RetryPolicy=dict(MaximumRetryAttempts=5,MaximumEventAgeInSeconds=900)))
     print('Endpoint deletion scheduled',when,'UTC',flush=True)
