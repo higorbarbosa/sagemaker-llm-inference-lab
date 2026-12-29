@@ -12,6 +12,15 @@ Vamos manter o modelo e o tipo de instância e mudar o limite do lote contínuo 
 
 [Requisições gravadas](sample/16.json) · [Relatório HTML](report.html) (baixe e abra localmente) · [Guia do código](code/README.md)
 
+#### Conhecendo a estrutura do projeto
+
+📂 **sagemaker-llm-inference-lab/**<br>
+├─ 📄 [`lab.py`](lab.py) — gerencia o endpoint<br>
+├─ 📄 [`code/handler.py`](code/handler.py) — processa as chamadas<br>
+└─ 📄 [`replay.py`](replay.py) — gera o relatório local
+
+☁️ **O que será criado** · `lab.py prepare` — A etapa prepare coloca os arquivos do modelo no S3. A etapa start inicia um endpoint pago com GPU no SageMaker. A etapa api adiciona API Gateway e Lambda para inferência.
+
 **Duas formas de acompanhar.** Reserve de 35 a 60 minutos na AWS, dependendo do provisionamento. Para explorar a execução gravada em dez minutos sem gastar, clone o repositório do passo 1 no computador, execute `python3 replay.py` e abra `report.html`. Use as abas indicadas nas legendas para acompanhar.
 
 ## Inferência autenticada com API Gateway, Lambda e SageMaker AI
@@ -53,6 +62,7 @@ Abra o ícone de terminal na barra superior do console. Aguarde o prompt. O Clou
 ```bash
 git clone https://github.com/higorbarbosa/sagemaker-llm-inference-lab.git
 cd sagemaker-llm-inference-lab
+ls -1
 ```
 
 ### 1.1. Confira o ambiente e copie os pesos

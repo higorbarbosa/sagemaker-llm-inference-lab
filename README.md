@@ -12,6 +12,15 @@ We’ll keep the model and instance type fixed and change the rolling batch limi
 
 [Recorded requests](sample/16.json) · [Standalone HTML report](report.html) (download and open locally) · [Code guide](code/README.md)
 
+#### Explore the project
+
+📂 **sagemaker-llm-inference-lab/**<br>
+├─ 📄 [`lab.py`](lab.py) — manages the endpoint<br>
+├─ 📄 [`code/handler.py`](code/handler.py) — handles requests<br>
+└─ 📄 [`replay.py`](replay.py) — builds a local report
+
+☁️ **What gets created** · `lab.py prepare` — Prepare stages model files in S3. The start step launches a billable SageMaker GPU endpoint. The api step adds API Gateway and Lambda for inference.
+
 **Two ways to follow along.** Allow 35–60 minutes for AWS, depending on provisioning. For a free 10-minute replay, clone the repo in step 1 on your computer, run `python3 replay.py` and open `report.html`. Use the tab names in the captions as you read.
 
 ## Signed inference with API Gateway, Lambda and SageMaker AI
@@ -53,6 +62,7 @@ Open the terminal icon in the console header. Wait for the prompt. CloudShell us
 ```bash
 git clone https://github.com/higorbarbosa/sagemaker-llm-inference-lab.git
 cd sagemaker-llm-inference-lab
+ls -1
 ```
 
 ### 1.1. Check the environment and copy the weights
