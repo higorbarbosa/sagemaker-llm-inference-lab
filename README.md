@@ -4,11 +4,13 @@
 
 When you host a language model, getting the first answer is a useful milestone. The next question is what happens when ten people need an answer at the same time. Even if the weights fit comfortably on a GPU, those requests still compete for memory and compute.
 
-## The use case
+## Meet SupportLens
 
-SupportLens is a fictional tool that gives support agents a one-sentence handoff. One customer received a keyboard with a broken space bar. Another has been waiting for a replacement for 65 days. The summaries might be equally short, but reading the second ticket takes a lot more work.
+SupportLens helps support agents hand off tickets at shift change. It condenses each conversation into one sentence so the next agent knows where to pick up.
 
-We’ll keep the model and instance type fixed and change the rolling batch limit from **1 to 16**. Would you choose the same setting for one agent and a busy desk?
+One customer just received a keyboard with a broken space bar. Another has waited 65 days for a replacement. The summaries might be equally short, but how much does the model have to read in each case?
+
+We’ll keep the model and GPU instance fixed and change the rolling batch limit from 1 to 16. Compare the wait for a single agent with the wait when the whole team requests summaries at once.
 
 [Recorded requests](sample/16.json) · [Standalone HTML report](report.html) (download and open locally) · [Code guide](code/README.md)
 
@@ -19,7 +21,9 @@ We’ll keep the model and instance type fixed and change the rolling batch limi
 ├─ 📄 [`code/handler.py`](code/handler.py) — handles requests<br>
 └─ 📄 [`replay.py`](replay.py) — builds a local report
 
-☁️ **What gets created** · `lab.py prepare` — Prepare stages model files in S3. The start step launches a billable SageMaker GPU endpoint. The api step adds API Gateway and Lambda for inference.
+☁️ **What will we create on AWS?**
+
+The `lab.py prepare` command stages model files in S3. The start step launches a billable SageMaker GPU endpoint. The api step adds API Gateway and Lambda for inference.
 
 **Two ways to follow along.** Allow 35–60 minutes for AWS, depending on provisioning. For a free 10-minute replay, clone the repo in step 1 on your computer, run `python3 replay.py` and open `report.html`. Use the tab names in the captions as you read.
 

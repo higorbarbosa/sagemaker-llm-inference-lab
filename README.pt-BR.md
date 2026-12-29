@@ -4,11 +4,13 @@
 
 Quando você hospeda um modelo de linguagem, receber a primeira resposta já é um bom sinal. Mas e quando dez pessoas precisam de uma resposta ao mesmo tempo? Mesmo que os pesos caibam com folga na GPU, as requisições ainda disputam memória e processamento.
 
-## O caso de uso
+## Conhecendo o SupportLens
 
-O SupportLens é uma ferramenta fictícia que resume chamados em uma frase na troca de turno. Um cliente recebeu um teclado com a barra de espaço quebrada. Outro espera a reposição há 65 dias. Os resumos podem ter o mesmo tamanho, mas o modelo precisa ler muito mais para entender o segundo chamado.
+O SupportLens é uma aplicação de apoio à troca de turno no atendimento. Ele resume o histórico de um chamado em uma frase para que o próximo atendente saiba de onde continuar.
 
-Vamos manter o modelo e o tipo de instância e mudar o limite do lote contínuo **de 1 para 16**. Será que a configuração que atende bem um agente também funciona na troca de turno?
+Um cliente acabou de receber um teclado com a barra de espaço quebrada. Outro já espera há 65 dias pela troca. Os resumos podem ter o mesmo tamanho, mas quanto texto o modelo precisa ler em cada caso?
+
+Vamos manter o modelo e a instância de GPU e mudar o limite do lote de 1 para 16. Compare a espera de um atendente trabalhando sozinho com a de uma equipe que pede vários resumos ao mesmo tempo.
 
 [Requisições gravadas](sample/16.json) · [Relatório HTML](report.html) (baixe e abra localmente) · [Guia do código](code/README.md)
 
@@ -19,7 +21,9 @@ Vamos manter o modelo e o tipo de instância e mudar o limite do lote contínuo 
 ├─ 📄 [`code/handler.py`](code/handler.py) — processa as chamadas<br>
 └─ 📄 [`replay.py`](replay.py) — gera o relatório local
 
-☁️ **O que será criado** · `lab.py prepare` — A etapa prepare coloca os arquivos do modelo no S3. A etapa start inicia um endpoint pago com GPU no SageMaker. A etapa api adiciona API Gateway e Lambda para inferência.
+☁️ **O que vamos criar na AWS?**
+
+O comando `lab.py prepare` coloca os arquivos do modelo no S3. A etapa start inicia um endpoint pago com GPU no SageMaker. A etapa api adiciona API Gateway e Lambda para inferência.
 
 **Duas formas de acompanhar.** Reserve de 35 a 60 minutos na AWS, dependendo do provisionamento. Para explorar a execução gravada em dez minutos sem gastar, clone o repositório do passo 1 no computador, execute `python3 replay.py` e abra `report.html`. Use as abas indicadas nas legendas para acompanhar.
 
